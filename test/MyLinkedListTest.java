@@ -39,13 +39,13 @@ class MyLinkedListTest {
     @Test
     @DisplayName("Тест добавления по индексу")
     void testAddAtIndex() {
-        list.add(0, 1); // addFirst
+        list.add(0, 1);
         assertEquals("[1]", list.toString());
 
-        list.add(1, 3); // addLast
+        list.add(1, 3);
         assertEquals("[1, 3]", list.toString());
 
-        list.add(1, 2); // add in middle
+        list.add(1, 2);
         assertEquals("[1, 2, 3]", list.toString());
         assertEquals(3, list.size());
     }
