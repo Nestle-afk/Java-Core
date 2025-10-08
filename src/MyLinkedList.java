@@ -1,7 +1,14 @@
-import java.util.NoSuchElementException;
-
 public class MyLinkedList<E> {
 
+    private static class Node<E> {
+        private final E data;
+        private Node<E> next;
+        private Node<E> prev;
+
+        Node(E data) {
+            this.data = data;
+        }
+    }
     private int size;
     private Node<E> first;
     private Node<E> last;
@@ -17,35 +24,11 @@ public class MyLinkedList<E> {
     }
 
     public void addFirst(E data){
-        if (data == null) {
-            throw new NullPointerException("Element cannot be null");
-        }
-
-        Node<E> newNode = new Node<>(data);
-        if (this.isEmpty()) {
-            first = last = newNode;
-        } else {
-            newNode.next = first;
-            first.prev = newNode;
-            first = newNode;
-        }
-        size++;
+        add(0,data);
     }
 
     public void addLast(E data){
-        if (data == null) {
-            throw new NullPointerException("Element cannot be null");
-        }
-
-        Node<E> newNode = new Node<>(data);
-        if (this.isEmpty()) {
-            first = last = newNode;
-        } else {
-            last.next = newNode;
-            newNode.prev = last;
-            last = newNode;
-        }
-        size++;
+        add(size, data);
     }
 
     public void add (int index, E data){
@@ -53,36 +36,33 @@ public class MyLinkedList<E> {
             throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
         }
 
-        if (data == null) {
-            throw new NullPointerException("Element cannot be null");
-        }
-
-        if (index == 0){
-            this.addFirst(data);
-        } else if (index == size){
-            this.addLast(data);
-        } else {
+        Node<E> newNode = new Node<>(data);
+        if (this.isEmpty()) {
+            first = last = newNode;
+        } else if(index == 0){
+            newNode.next = first;
+            first.prev = newNode;
+            first = first.prev;
+        } else if(index == size){
+            newNode.prev = last;
+            last.next = newNode;
+            last = last.next;
+        }else {
             Node<E> current = getNode(index);
-            Node<E> newNode = new Node<>(data, current.prev, current);
+            newNode.prev = current.prev;
+            newNode.next = current;
 
             current.prev.next = newNode;
             current.prev = newNode;
-
-            size++;
         }
+        size++;
     }
 
     public E getFirst() {
-        if (first == null) {
-            throw new NoSuchElementException("List is empty");
-        }
         return first.data;
     }
 
     public E getLast(){
-        if (last == null) {
-            throw new NoSuchElementException("List is empty");
-        }
         return last.data;
     }
 
@@ -91,54 +71,34 @@ public class MyLinkedList<E> {
     }
 
     public E removeFirst(){
-        if (first == null) {
-            throw new NoSuchElementException("List is empty");
-        }
-        E removedData = first.data;
-        if (first == last) {
-            first = last = null;
-        } else {
-            first = first.next;
-            first.prev = null;
-        }
-        size--;
-        return removedData;
+        return remove(0);
     }
     public E removeLast(){
-        if (last == null) {
-            throw new NoSuchElementException("List is empty");
-        }
-
-        E removedData = last.data;
-        if (first == last) {
-            first = last = null;
-        } else {
-            last = last.prev;
-            last.next = null;
-        }
-        size--;
-        return removedData;
+        return remove(size-1);
     }
     public E remove(int index){
 
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
         }
+        Node<E> current = getNode(index);
+        E removedData;
 
         if (index == 0) {
-            return removeFirst();
+            removedData = first.data;
+            first = first.next;
+            first.prev = null;
         } else if (index == size - 1) {
-            return removeLast();
+            removedData = last.data;
+            last = last.prev;
+            last.next = null;
         } else {
-            Node<E> current = getNode(index);
-            E removedData = current.data;
-
+            removedData = current.data;
             current.prev.next = current.next;
             current.next.prev = current.prev;
-
-            size--;
-            return removedData;
         }
+        size--;
+        return removedData;
     }
 
     public boolean isEmpty() {
@@ -200,5 +160,16 @@ public class MyLinkedList<E> {
         }
 
         return true;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = 1;
+        Node<E> current = first;
+        while (current != null) {
+            result = 31 * result + (current.data == null ? 0 : current.data.hashCode());
+            current = current.next;
+        }
+        return result;
     }
 }
