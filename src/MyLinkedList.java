@@ -9,29 +9,30 @@ public class MyLinkedList<E> {
             this.data = data;
         }
     }
+
     private int size;
     private Node<E> first;
     private Node<E> last;
 
-    public MyLinkedList(){
+    public MyLinkedList() {
         size = 0;
         first = null;
         last = null;
     }
 
-    public int size(){
+    public int size() {
         return size;
     }
 
-    public void addFirst(E data){
-        add(0,data);
+    public void addFirst(E data) {
+        add(0, data);
     }
 
-    public void addLast(E data){
+    public void addLast(E data) {
         add(size, data);
     }
 
-    public void add (int index, E data){
+    public void add(int index, E data) {
         if (index < 0 || index > size) {
             throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
         }
@@ -39,15 +40,15 @@ public class MyLinkedList<E> {
         Node<E> newNode = new Node<>(data);
         if (this.isEmpty()) {
             first = last = newNode;
-        } else if(index == 0){
+        } else if (index == 0) {
             newNode.next = first;
             first.prev = newNode;
             first = first.prev;
-        } else if(index == size){
+        } else if (index == size) {
             newNode.prev = last;
             last.next = newNode;
             last = last.next;
-        }else {
+        } else {
             Node<E> current = getNode(index);
             newNode.prev = current.prev;
             newNode.next = current;
@@ -62,21 +63,23 @@ public class MyLinkedList<E> {
         return first.data;
     }
 
-    public E getLast(){
+    public E getLast() {
         return last.data;
     }
 
-    public E get(int index){
+    public E get(int index) {
         return this.getNode(index).data;
     }
 
-    public E removeFirst(){
+    public E removeFirst() {
         return remove(0);
     }
-    public E removeLast(){
-        return remove(size-1);
+
+    public E removeLast() {
+        return remove(size - 1);
     }
-    public E remove(int index){
+
+    public E remove(int index) {
 
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);

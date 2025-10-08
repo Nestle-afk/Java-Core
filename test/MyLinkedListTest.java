@@ -1,6 +1,7 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class MyLinkedListTest {
@@ -100,19 +101,16 @@ class MyLinkedListTest {
         list.addLast(3);
         list.addLast(4);
 
-        // Удаление из середины
         Integer removed = list.remove(2);
         assertEquals(3, removed);
         assertEquals("[1, 2, 4]", list.toString());
         assertEquals(3, list.size());
 
-        // Удаление первого элемента по индексу
         removed = list.remove(0);
         assertEquals(1, removed);
         assertEquals("[2, 4]", list.toString());
         assertEquals(2, list.size());
 
-        // Удаление последнего элемента по индексу
         removed = list.remove(1);
         assertEquals(4, removed);
         assertEquals("[2]", list.toString());
@@ -130,7 +128,6 @@ class MyLinkedListTest {
     @Test
     @DisplayName("Комплексный тест всех операций")
     void testComplexOperations() {
-        // Добавление
         list.addFirst(2);
         assertEquals("[2]", list.toString());
 
@@ -143,7 +140,6 @@ class MyLinkedListTest {
         list.addFirst(1);
         assertEquals("[1, 2, 3, 4]", list.toString());
 
-        // Удаление
         Integer removed = list.remove(2);
         assertEquals(3, removed);
         assertEquals("[1, 2, 4]", list.toString());
