@@ -1,4 +1,4 @@
-package com.innowise.model;
+package com.innowise.order.model;
 
 public class OrderItem {
     private String productName;

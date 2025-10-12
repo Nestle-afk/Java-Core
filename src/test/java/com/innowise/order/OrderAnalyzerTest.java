@@ -1,12 +1,12 @@
-package com.innowise.test;
+package com.innowise.order;
 
+import com.innowise.order.service.OrderAnalyzer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import com.innowise.service.OrderAnalyzer;
-import com.innowise.model.*;
+import com.innowise.order.model.*;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -27,10 +27,8 @@ class OrderAnalyzerTest {
 
     @Test
     void getUniqueCities_shouldReturnUniqueCities() {
-        // When
         Set<String> result = orderAnalyzer.getUniqueCities(testOrders);
 
-        // Then
         assertEquals(3, result.size());
         assertTrue(result.contains("New York"));
         assertTrue(result.contains("London"));

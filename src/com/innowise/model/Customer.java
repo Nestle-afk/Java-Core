@@ -1,4 +1,4 @@
-package com.innowise.model;
+package com.innowise.order.model;
 
 import java.time.LocalDateTime;
 
