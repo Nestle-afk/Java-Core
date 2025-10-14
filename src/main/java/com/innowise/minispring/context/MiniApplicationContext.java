@@ -14,10 +14,10 @@ public class MiniApplicationContext {
     private final String basePackage;
 
     @Getter
-    private Map<String, Object> singletonBeans = new ConcurrentHashMap<>();
+    private final Map<String, Object> singletonBeans = new ConcurrentHashMap<>();
 
     @Getter
-    private Map<String, BeanDefinition> beanDefinitions = new ConcurrentHashMap<>();
+    private final Map<String, BeanDefinition> beanDefinitions = new ConcurrentHashMap<>();
 
     private final BeanScanner beanScanner;
     private final DependencyInjector dependencyInjector;
@@ -37,15 +37,22 @@ public class MiniApplicationContext {
     }
 
     private void createDefinitions() {
-        beanDefinitions = beanScanner.scan(basePackage)
-                .stream()
-                .collect(Collectors.toMap(BeanDefinition::getBeanName, Function.identity()));
+        beanDefinitions.clear();
+        beanDefinitions.putAll(
+                beanScanner.scan(basePackage)
+                        .stream()
+                        .collect(Collectors.toConcurrentMap(BeanDefinition::getBeanName, Function.identity()))
+        );
     }
 
     private void createSingletons() {
-        singletonBeans = beanDefinitions.values().stream()
-                .filter(definition -> ScopeValues.SINGLETON.equals(definition.getScope()))
-                .collect(Collectors.toMap(BeanDefinition::getBeanName, this::createBean));
+        singletonBeans.clear();
+        singletonBeans.putAll(
+                beanDefinitions.values()
+                        .stream()
+                        .filter(definition -> ScopeValues.SINGLETON.equals(definition.getScope()))
+                        .collect(Collectors.toMap(BeanDefinition::getBeanName, this::createBean))
+        );
     }
 
     private void injectDependencies() {
